@@ -826,7 +826,12 @@
         <!-- Direct Message Form -->
         <div class="lg:col-span-7">
           <div class="p-6 sm:p-7 rounded-2xl bg-[#F3F2EE] border border-black/10">
-            <form id="contactForm" class="space-y-4" novalidate>
+           <form id="contactForm" class="space-y-4" novalidate>
+              <!-- Web3Forms settings -->
+              <input type="hidden" name="access_key" value="3084d10d-e0a1-4b87-ab51-552a2f243da8" />
+              <input type="hidden" name="from_name" value="Soham Patil Portfolio" />
+              <input type="checkbox" name="botcheck" class="hidden" style="display: none;" tabindex="-1" autocomplete="off" />
+
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label for="contactName"
@@ -864,26 +869,22 @@
                 <button type="submit" class="px-6 py-2.5 rounded-lg text-sm font-medium btn-primary">
                   Send Message
                 </button>
-                <span class="text-xs text-[#70706B]">Replies directly to soham.patil.pu@gmail.com</span>
+                <span class="text-xs text-[#70706B]">Delivered straight to soham.patil.pu@gmail.com</span>
               </div>
             </form>
 
             <div id="formSuccess" class="hidden space-y-4">
               <div
                 class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111110] text-[#FAF9F6] text-xs font-medium">
-                Message ready
+                Message sent
               </div>
               <h3 class="text-xl font-semibold tracking-tight text-[#111110]">
                 Thanks, <span id="submittedName"></span>.
               </h3>
               <p class="text-sm text-[#4B4B47] leading-relaxed">
-                Your note is pre-filled and ready. Click below to open it in your email app.
+                Your message has been delivered to my inbox. I&#8217;ll get back to you soon.
               </p>
               <div class="flex flex-wrap items-center gap-3 pt-1">
-                <a id="mailtoLaunchBtn" href="mailto:soham.patil.pu@gmail.com"
-                  class="px-5 py-2.5 rounded-lg text-sm font-medium btn-primary">
-                  Open in Email App &#8599;
-                </a>
                 <button id="resetFormBtn" type="button"
                   class="px-5 py-2.5 rounded-lg text-sm font-medium btn-secondary">
                   Send Another
@@ -1723,8 +1724,7 @@
       }
 
       window.addEventListener('scroll', updateActiveNav, { passive: true });
-
-      contactForm.addEventListener('submit', function (e) {
+contactForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         const nameVal = contactName.value.trim();
         const emailVal = contactEmail.value.trim();
@@ -1742,19 +1742,44 @@
           return;
         }
 
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
         formError.classList.add('hidden');
-        submittedName.textContent = nameVal;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
 
-        const subject = encodeURIComponent('Portfolio Inquiry from ' + nameVal);
-        const body = encodeURIComponent(
-          'Name: ' + nameVal + '\nEmail: ' + emailVal + '\n\nMessage:\n' + messageVal
-        );
-        mailtoLaunchBtn.href = 'mailto:soham.patil.pu@gmail.com?subject=' + subject + '&body=' + body;
+        const payload = Object.fromEntries(new FormData(contactForm));
+        payload.subject = 'Portfolio Inquiry from ' + nameVal;
 
-        contactForm.classList.add('hidden');
-        formSuccess.classList.remove('hidden');
-        showToast('Message formatted and ready to send');
+        try {
+          const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            body: JSON.stringify(payload)
+          });
+          const data = await response.json();
+
+          if (response.status === 200 && data.success !== false) {
+            submittedName.textContent = nameVal;
+            contactForm.reset();
+            contactForm.classList.add('hidden');
+            formSuccess.classList.remove('hidden');
+            showToast('Message sent to Soham');
+          } else {
+            formError.textContent = data.message || 'Could not send message. Please email soham.patil.pu@gmail.com directly.';
+            formError.classList.remove('hidden');
+          }
+        } catch (err) {
+          formError.textContent = 'Network error. Please email soham.patil.pu@gmail.com directly.';
+          formError.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send Message';
+        }
       });
+      
 
       resetFormBtn.addEventListener('click', function () {
         contactForm.reset();
