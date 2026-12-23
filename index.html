@@ -1036,13 +1036,13 @@
           imageAlt: 'EMEA Quote-to-Cash Health Dashboard screenshot',
           metricBadge: '11-Table Star Schema · Live BigQuery',
           shortDescription: 'Architected an 11-table Google BigQuery star schema (7 dimensions, 4 facts) powering a live React dashboard tracking EMEA order velocity, compliance audits, sync logs, and UAT escalations.',
-          fullSummary: 'Designed an 11-table enterprise star schema in Google BigQuery (7 dimensions, 4 facts) connected to an interactive React analytics dashboard tracking regional quote-to-cash bottlenecks and compliance health.',
+          fullSummary: 'End-to-end Quote-to-Cash health dashboard modelled on Enterprise Agreements (EA) operations across 10 EMEA countries and 7 source channels (~150K synthetic rows, 18-month window Apr 2025–Sep 2026). Tracks Order-to-Bill cycle time, unbilled provisioned backlog, funnel conversion, ERP/CRM sync integrity (Salesforce, SAP, Oracle), and CCWR licensing compliance against a 95% target—built to surface a hidden country × channel billing bottleneck without spoiling the conclusion on screen.',
           highlights: [
             'Modeled order velocity, compliance audits, integration sync logs, and UAT escalations across 7 dimension and 4 fact tables in Google BigQuery.',
             'Connected live BigQuery SQL views to an interactive React dashboard slicing Q2C health across countries, customers, and channels.',
             'Structured modular SQL views and GitHub-synced code for rapid regional reporting updates.'
           ],
-          stack: ['BigQuery', 'SQL', 'Star Schema', 'React'],
+          stack: ['BigQuery', 'SQL', 'Star Schema', 'React', 'Python', 'Recharts'],
           githubUrl: 'https://github.com/Soham213/emea-quote-to-cash-compass',
           githubLabel: 'GitHub Repo'
         },
