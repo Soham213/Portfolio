@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soham Patil | Data &amp; Business Analyst</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #EAE9E5;
+      --bg-surface: #F3F2EE;
+      --bg-elevated: #FAF9F6;
+      --ink-primary: #111110;
+      --ink-secondary: #4B4B47;
+      --ink-muted: #70706B;
+      --grid-line: rgba(17, 17, 16, 0.055);
+      --rule-line: rgba(17, 17, 16, 0.16);
+      --border-rest: rgba(17, 17, 16, 0.10);
+      --border-hover: rgba(17, 17, 16, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Swiss architectural grid */
+    .swiss-grid-bg {
+      background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+      background-size: calc(100% / 12) 100%;
+    }
+
+    @media (max-width: 768px) {
+      .swiss-grid-bg {
+        background-size: calc(100% / 6) 100%;
+      }
+    }
+
+    .hero-display {
+      font-size: clamp(2.4rem, 6.4vw, 5.6rem);
+      line-height: 1.04;
+      letter-spacing: -0.052em;
+    }
+
+    .section-h3 {
+      font-size: clamp(1.65rem, 2.9vw, 2.35rem);
+      line-height: 1.18;
+      letter-spacing: -0.032em;
+      font-weight: 500;
+    }
+
+    .section-kicker {
+      font-size: 0.75rem;
+      line-height: 1.4;
+      letter-spacing: 0.09em;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .editorial-rule {
+      border-top: 1px solid var(--rule-line);
+    }
+
+    .editorial-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-rest);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 220ms ease,
+        background-color 220ms ease,
+        box-shadow 220ms ease;
+    }
+
+    .editorial-card:hover {
+      border-color: var(--border-hover);
+      background-color: var(--bg-elevated);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -22px rgba(17, 17, 16, 0.24);
+    }
+
+    .btn-primary {
+      background-color: var(--ink-primary);
+      color: #FAF9F6;
+      border: 1px solid var(--ink-primary);
+      transition: background-color 180ms ease, transform 160ms ease, box-shadow 180ms ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #2B2B28;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px -8px rgba(17, 17, 16, 0.35);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink-primary);
+      border: 1px solid rgba(17, 17, 16, 0.24);
+      transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, transform 160ms ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FAF9F6;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background-color: rgba(17, 17, 16, 0.05);
+      color: var(--ink-primary);
+      border: 1px solid transparent;
+      transition: background-color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-ghost:hover {
+      background-color: rgba(17, 17, 16, 0.10);
+      border-color: rgba(17, 17, 16, 0.16);
+    }
+
+    .skill-pill {
+      background-color: rgba(17, 17, 16, 0.045);
+      color: var(--ink-primary);
+      border: 1px solid rgba(17, 17, 16, 0.09);
+      transition: all 160ms ease;
+    }
+
+    .skill-pill:hover,
+    .skill-pill.active-skill {
+      background-color: var(--ink-primary);
+      color: #FAF9F6;
+      border-color: var(--ink-primary);
+    }
+
+    .filter-tab {
+      border: 1px solid rgba(17, 17, 16, 0.16);
+      background-color: transparent;
+      color: var(--ink-secondary);
+      transition: all 160ms ease;
+    }
+
+    .filter-tab:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+
+    .filter-tab.is-active {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #FAF9F6;
+    }
+
+    .nav-link {
+      position: relative;
+      color: var(--ink-secondary);
+      transition: color 160ms ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--ink-primary);
+    }
+
+    .nav-link.is-active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 1.5px;
+      background-color: var(--ink-primary);
+    }
+
+    .hero-asterisk {
+      display: inline-block;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-asterisk:hover {
+      transform: rotate(90deg);
+    }
+
+    .modal-backdrop {
+      background-color: rgba(17, 17, 16, 0.52);
+      backdrop-filter: blur(5px);
+    }
+
+    .cert-link {
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .inspect-pill-btn {
+      background-color: rgba(250, 249, 246, 0.95);
+      color: #111110;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 10px 26px -6px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .inspect-pill-btn:hover {
+      background-color: #111110;
+      color: #FAF9F6;
+      border-color: rgba(250, 249, 246, 0.5);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(0, 0, 0, 0.7);
+    }
+
+    .carousel-nav-btn {
+      background-color: var(--bg-elevated);
+      color: var(--ink-primary);
+      border: 1px solid rgba(17, 17, 16, 0.22);
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .carousel-nav-btn:hover {
+      background-color: var(--ink-primary);
+      color: #FAF9F6;
+      border-color: var(--ink-primary);
+      transform: translateY(-1px);
+    }
+
+    .carousel-dot {
+      height: 6px;
+      width: 6px;
+      border-radius: 9999px;
+      background-color: rgba(17, 17, 16, 0.22);
+      transition: width 200ms ease, background-color 200ms ease;
+    }
+
+    .carousel-dot.is-active {
+      width: 24px;
+      background-color: var(--ink-primary);
+    }
+
+    .spotlight-touch {
+      touch-action: pan-y;
+      user-select: none;
+    }
+
+    .card-preview-shell {
+      background: linear-gradient(135deg, #1A1A18 0%, #262623 100%);
+    }
+  </style>
+</head>
+
+<body class="swiss-grid-bg min-h-screen">
+
+  <!-- Sticky Recruiter-First Header -->
+  <header id="top" class="sticky top-0 z-40 bg-[#EAE9E5]/92 backdrop-blur-md border-b border-black/10">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#hero"
+        class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#111110] whitespace-nowrap">
+        <span
+          class="relative inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#111110] text-[#FAF9F6] text-[11px] font-bold tracking-tight overflow-hidden border border-black/15">
+          <img src="B&W Headshot.jpg" alt="Soham Patil" class="w-full h-full object-cover"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">SP</span>
+        </span>
+        <span>Soham Patil</span>
+      </a>
+
+      <!-- Clean 5-Item Recruiter Navigation -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-7 text-[13px] font-medium">
+        <a href="#projects" class="nav-link" data-nav-target="projects">Projects</a>
+        <a href="#toolkit" class="nav-link" data-nav-target="toolkit">Skills</a>
+        <a href="#experience" class="nav-link" data-nav-target="experience">Experience</a>
+        <a href="#credentials" class="nav-link" data-nav-target="credentials">Certifications</a>
+        <a href="#contact" class="nav-link" data-nav-target="contact">Contact</a>
+      </nav>
+
+      <!-- Direct Profile Links + Download Resume + Mobile Trigger -->
+      <div class="flex items-center gap-2">
+        <a href="SohamPatil.pdf" download
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold btn-primary">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+            aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+          </svg>
+          <span>Download Resume</span>
+        </a>
+        <a href="https://github.com/Soham213" target="_blank" rel="noopener noreferrer"
+          class="hidden lg:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium btn-secondary">
+          <span>GitHub</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <a href="https://www.linkedin.com/in/soham-patil-dv/" target="_blank" rel="noopener noreferrer"
+          class="hidden lg:inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-medium btn-secondary">
+          <span>LinkedIn</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-black/20 text-[#111110] hover:bg-black/5">
+          <svg id="menuIconOpen" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.8"
+            viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-black/10 bg-[#EAE9E5] px-5 py-4">
+      <div class="flex flex-col gap-2.5 text-sm font-medium">
+        <a href="#projects" class="mobile-nav-link py-1.5 text-[#111110]">Projects</a>
+        <a href="#toolkit" class="mobile-nav-link py-1.5 text-[#111110]">Skills &amp; Toolkit</a>
+        <a href="#experience" class="mobile-nav-link py-1.5 text-[#111110]">Experience</a>
+        <a href="#credentials" class="mobile-nav-link py-1.5 text-[#111110]">Education &amp; Certifications</a>
+        <a href="#contact" class="mobile-nav-link py-1.5 text-[#111110]">Contact</a>
+        <div class="pt-3 border-t border-black/10 flex flex-col gap-2">
+          <a href="SohamPatil.pdf" download
+            class="w-full text-center py-2.5 rounded-lg text-xs font-semibold btn-primary">Download Resume (PDF)</a>
+          <div class="flex items-center gap-2.5">
+            <a href="https://github.com/Soham213" target="_blank" rel="noopener noreferrer"
+              class="flex-1 text-center py-2 rounded-lg text-xs font-medium btn-secondary">GitHub &#8599;</a>
+            <a href="https://www.linkedin.com/in/soham-patil-dv/" target="_blank" rel="noopener noreferrer"
+              class="flex-1 text-center py-2 rounded-lg text-xs font-medium btn-secondary">LinkedIn &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-5 sm:px-8">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="pt-6 sm:pt-9 pb-10 sm:pb-12">
+      <!-- Subtle Recruiter Status Bar -->
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-black/15 text-xs font-medium text-[#4B4B47]">
+        <div class="inline-flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-700 inline-block" aria-hidden="true"></span>
+          <span class="text-[#111110] font-semibold tracking-tight">Open to Data &amp; Business Analyst Roles</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span>Pune, India</span>
+          <span class="text-black/25">|</span>
+          <button id="copyTopEmailBtn" type="button"
+            class="text-[#111110] underline decoration-black/25 underline-offset-4 hover:decoration-black transition-colors">
+            soham.patil.pu@gmail.com
+          </button>
+        </div>
+      </div>
+
+      <!-- Swiss Asymmetric Display Headline -->
+      <div class="pt-9 sm:pt-12 pb-8 sm:pb-10">
+        <div class="flex items-baseline flex-wrap gap-x-3 sm:gap-x-4">
+          <span class="hero-asterisk text-[#111110] select-none" aria-hidden="true">
+            <svg class="w-9 h-9 sm:w-14 sm:h-14 md:w-16 md:h-16 inline-block -mt-2 sm:-mt-3" viewBox="0 0 64 64"
+              fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square">
+              <line x1="32" y1="6" x2="32" y2="58" />
+              <line x1="6" y1="32" x2="58" y2="32" />
+              <line x1="13.6" y1="13.6" x2="50.4" y2="50.4" />
+              <line x1="50.4" y1="13.6" x2="13.6" y2="50.4" />
+            </svg>
+          </span>
+          <h1 class="hero-display font-light text-[#111110]">
+            I&#8217;m <span class="font-bold">Soham Patil</span>
+          </h1>
+        </div>
+
+        <div class="mt-5 sm:mt-7 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <div class="lg:col-span-4 pt-1 sm:pt-2">
+            <p class="text-sm sm:text-[15px] leading-relaxed text-[#2C2C2A] font-normal max-w-sm">
+              B.Tech AI &amp; Data Science student at Vishwakarma University focused on SQL, Power BI, Python, and Excel
+              analytics. Builds automated ETL pipelines, star-schema models, and executive dashboards backed by hands-on
+              D2C operations experience.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-2.5">
+              <a href="SohamPatil.pdf" download
+                class="px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold btn-primary inline-flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+                </svg>
+                <span>Download Resume</span>
+              </a>
+              <button id="heroExploreBtn" type="button"
+                class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-secondary">
+                View Projects
+              </button>
+              <button id="heroContactBtn" type="button"
+                class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-ghost">
+                Contact
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-8">
+            <div class="hero-display font-bold text-[#111110]">
+              A data &amp;<br />business analyst
+            </div>
+            <div class="mt-1 sm:mt-2 hero-display font-light text-[#111110]">
+              lives by results
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recruiter Quick-Scan Executive Strip -->
+      <div
+        class="mt-4 rounded-xl bg-[#F3F2EE]/90 border border-black/10 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-black/10">
+        <div class="p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#70706B]">Target Roles</div>
+          <div class="mt-1 text-sm font-semibold text-[#111110]">Data &amp; Business Analyst</div>
+          <div class="mt-0.5 text-xs text-[#5A5A55]">Internships &amp; Full-Time</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#70706B]">Primary Stack</div>
+          <div class="mt-1 text-sm font-semibold text-[#111110]">SQL &middot; Power BI &middot; Python</div>
+          <div class="mt-0.5 text-xs text-[#5A5A55]">BigQuery &middot; DAX &middot; Excel</div>
+        </div>
+        <div class="p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#70706B]">Verified Impact</div>
+          <div class="mt-1 text-sm font-semibold text-[#111110]">20.3% SKU Risk &middot; 32% Margin</div>
+          <div class="mt-0.5 text-xs text-[#5A5A55]">4 Applied Analytics Projects</div>
+        </div>
+        <div class="p-4 sm:p-5 flex flex-col justify-between">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#70706B]">Direct Links</div>
+          <div class="mt-1.5 flex flex-wrap items-center gap-3 text-xs font-semibold text-[#111110]">
+            <a href="SohamPatil.pdf" download class="hover:underline">Resume &#8595;</a>
+            <a href="https://github.com/Soham213" target="_blank" rel="noopener noreferrer"
+              class="hover:underline">GitHub &#8599;</a>
+            <a href="https://www.linkedin.com/in/soham-patil-dv/" target="_blank" rel="noopener noreferrer"
+              class="hover:underline">LinkedIn &#8599;</a>
+            <a href="https://drive.google.com/drive/folders/10VI4Py2WEF0WODLwxCKKWjAm8qyr8cJ-?usp=sharing"
+              target="_blank" rel="noopener noreferrer" class="hover:underline">Certs &#8599;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / FEATURED WORK & SELECTED PROJECTS -->
+    <section id="projects" class="py-12 sm:py-16 editorial-rule">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="section-kicker">01 / Selected Work</p>
+          <h2 class="mt-2 section-h3 text-[#111110]">Built to answer better business questions.</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#5A5A55] max-w-md">
+          Each project links directly to its GitHub repository with SQL queries, Power BI dashboards, or modeling code.
+        </p>
+      </div>
+
+      <!-- Interactive Swipeable Featured Case Study Carousel -->
+      <div id="spotlightCarousel"
+        class="mt-8 editorial-card spotlight-touch rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+        aria-label="Featured projects carousel">
+        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div>
+            <div class="flex items-center justify-between gap-3">
+              <span id="spotlightBadge"
+                class="inline-block px-2.5 py-1 rounded bg-black/6 text-[#111110] text-[11px] font-semibold tracking-wide uppercase">
+                Featured Case Study
+              </span>
+              <span id="spotlightCounter" class="text-xs font-semibold tabular-nums text-[#70706B]">
+                01 / 04
+              </span>
+            </div>
+
+            <h3 id="spotlightTitle" class="mt-3.5 text-2xl sm:text-3xl font-semibold tracking-tight text-[#111110]">
+              Inventory Optimization Dashboard
+            </h3>
+            <p id="spotlightDesc" class="mt-3 text-sm leading-relaxed text-[#4B4B47]">
+              Flagged 20.3% of SKUs at stockout risk across 158 products using demand-driven reorder points and 9 custom
+              DAX measures in a 3-page Power BI report.
+            </p>
+            <div id="spotlightTags" class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 text-xs font-medium bg-black/6 text-[#111110] rounded-md">Excel</span>
+              <span class="px-2.5 py-1 text-xs font-medium bg-black/6 text-[#111110] rounded-md">SQL Server</span>
+              <span class="px-2.5 py-1 text-xs font-medium bg-black/6 text-[#111110] rounded-md">Power BI</span>
+              <span class="px-2.5 py-1 text-xs font-medium bg-black/6 text-[#111110] rounded-md">DAX</span>
+            </div>
+          </div>
+
+          <div class="space-y-5 pt-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <a id="spotlightGithubLink" href="https://github.com/Soham213/Inventory-Optimization-Dashboard"
+                target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-primary inline-flex items-center gap-1.5">
+                <span>GitHub Repo</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+              <button id="featuredCaseStudyBtn" type="button"
+                class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-secondary">
+                View Case Study
+              </button>
+            </div>
+
+            <!-- Swipe & Carousel Controls -->
+            <div class="pt-4 border-t border-black/10 flex items-center justify-between gap-3">
+              <div id="spotlightDots" class="flex items-center gap-1.5" role="tablist"
+                aria-label="Select project slide"></div>
+              <div class="flex items-center gap-2">
+                <span class="hidden sm:inline text-[11px] font-medium text-[#70706B] mr-1">Swipe or click</span>
+                <button id="spotlightPrevBtn" type="button" aria-label="Previous project"
+                  class="carousel-nav-btn w-8 h-8 rounded-full inline-flex items-center justify-center text-sm font-medium">
+                  &#8592;
+                </button>
+                <button id="spotlightNextBtn" type="button" aria-label="Next project"
+                  class="carousel-nav-btn w-8 h-8 rounded-full inline-flex items-center justify-center text-sm font-medium">
+                  &#8594;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="lg:col-span-7 bg-[#151514] relative group min-h-[280px] sm:min-h-[340px] flex flex-col justify-between overflow-hidden"
+          id="featuredImageTrigger">
+          <!-- Slide Dashboard Screenshot (falls back to metric panel if image file is not yet added) -->
+          <img id="spotlightPhoto" src="project1.webp" alt="Inventory Optimization Power BI dashboard screenshot"
+            class="w-full h-full max-w-full object-cover transition-transform duration-500 group-hover:scale-[1.02] cursor-pointer" />
+
+          <!-- Editorial Dark Architectural Preview (shown if image is missing or toggled) -->
+          <div id="spotlightMetricPanel"
+            class="hidden w-full h-full p-7 sm:p-10 flex-col justify-between text-[#FAF9F6] cursor-pointer"
+            style="background: radial-gradient(circle at 85% 15%, rgba(255,255,255,0.08), transparent 55%), #151514;">
+            <div
+              class="flex items-center justify-between text-[11px] uppercase tracking-widest text-white/55 font-semibold">
+              <span id="panelCategoryLabel">Analytics/BI</span>
+              <span id="panelPipelineLabel">Architecture Overview</span>
+            </div>
+            <div class="my-6">
+              <div id="panelHeadlineMetric" class="text-3xl sm:text-4xl font-semibold tracking-tight text-white"></div>
+              <p id="panelSubtext" class="mt-2.5 text-sm text-white/70 max-w-md leading-relaxed"></p>
+            </div>
+            <div id="panelKeyPoints" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-12"></div>
+          </div>
+
+          <!-- High-Contrast Inspect Case Study Button -->
+          <button id="inspectCaseStudyOverlayBtn" type="button"
+            class="inspect-pill-btn absolute bottom-4 right-4 px-4 py-2 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+            <span>Inspect case study</span>
+            <span aria-hidden="true">&#8594;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Discipline Filter Bar -->
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-3">
+        <div id="disciplineTabs" class="flex flex-wrap items-center gap-2" role="tablist"
+          aria-label="Filter projects by discipline">
+          <button type="button" class="filter-tab is-active px-4 py-1.5 rounded-full text-xs font-medium"
+            data-discipline="All">All</button>
+          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-medium"
+            data-discipline="Analytics/BI">Analytics/BI</button>
+          <button type="button" class="filter-tab px-4 py-1.5 rounded-full text-xs font-medium"
+            data-discipline="AI/ML">AI/ML</button>
+        </div>
+
+        <div id="activeSkillBanner"
+          class="hidden items-center gap-2 px-3 py-1.5 rounded-full bg-[#111110] text-[#FAF9F6] text-xs font-medium">
+          <span>Filtered by: <strong id="activeSkillName"></strong></span>
+          <button id="clearSkillFilterBtn" type="button" class="ml-1 underline hover:opacity-80">Clear</button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- 02 / CORE TOOLKIT -->
+    <section id="toolkit" class="py-12 sm:py-16 editorial-rule">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+        <div>
+          <p class="section-kicker">02 / Technical Toolkit</p>
+          <h2 class="mt-2 section-h3 text-[#111110]">From raw data to working solutions.</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-[#5A5A55]">
+          Select any tool to filter matching projects above.
+        </p>
+      </div>
+
+      <div id="toolkitGrid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- 03 / BUSINESS EXPERIENCE -->
+    <section id="experience" class="py-12 sm:py-16 editorial-rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-4">
+          <p class="section-kicker">03 / Experience</p>
+          <h2 class="mt-2 section-h3 text-[#111110]">Business operations beyond the dataset.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#4B4B47]">
+            Hands-on P&amp;L ownership, pricing, and partner operations that shape how I frame analytical problems.
+          </p>
+        </div>
+
+        <div class="lg:col-span-8 space-y-4">
+          <article class="editorial-card rounded-xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#70706B]">
+              <span class="uppercase tracking-wider font-semibold">Jun 2026 - Dec 2026 &middot; Pune</span>
+              <span class="px-2.5 py-0.5 rounded bg-black/6 text-[#111110] font-semibold">D2C Operations</span>
+            </div>
+            <h3 class="mt-2.5 text-xl font-semibold tracking-tight text-[#111110]">
+              Founder &amp; Operations Manager &middot; The Drench (D2C Dessert Brand)
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#4B4B47]">
+              Managed sourcing, production, fulfillment, and organic acquisition, sustaining a 32% profit margin and 21%
+              repeat customer rate. Built "Aether Console", a Claude-powered assistant automating customer service
+              responses and Instagram workflows.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-black/5 text-xs font-semibold text-[#111110]">32% Profit
+                Margin</span>
+              <span class="px-2.5 py-1 rounded-md bg-black/5 text-xs font-semibold text-[#111110]">21% Repeat Customer
+                Rate</span>
+              <span class="px-2.5 py-1 rounded-md bg-black/5 text-xs font-medium text-[#4B4B47]">Workflow
+                Automation</span>
+            </div>
+          </article>
+
+          <article class="editorial-card rounded-xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[#70706B]">
+              <span class="uppercase tracking-wider font-semibold">Aug 2024 - Oct 2024 &middot; Pune</span>
+              <span class="px-2.5 py-0.5 rounded bg-black/6 text-[#111110] font-semibold">Partnerships</span>
+            </div>
+            <h3 class="mt-2.5 text-xl font-semibold tracking-tight text-[#111110]">
+              Regional Manager Intern &middot; Harmoniq Events
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-[#4B4B47]">
+              Coordinated event operations across 5+ venues in Pune and onboarded 3 venue partners through targeted
+              partner outreach.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-black/5 text-xs font-semibold text-[#111110]">5+ Venues
+                Coordinated</span>
+              <span class="px-2.5 py-1 rounded-md bg-black/5 text-xs font-semibold text-[#111110]">3 Venue Partners
+                Onboarded</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / EDUCATION & VERIFIED CERTIFICATIONS -->
+    <section id="credentials" class="py-12 sm:py-16 editorial-rule">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+        <div>
+          <p class="section-kicker">04 / Education &amp; Credentials</p>
+          <h2 class="mt-2 section-h3 text-[#111110]">Verified learning, ready to inspect.</h2>
+        </div>
+        <a href="https://drive.google.com/drive/folders/10VI4Py2WEF0WODLwxCKKWjAm8qyr8cJ-?usp=sharing" target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold btn-secondary self-start sm:self-auto">
+          <span>All Certificates Folder</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Education Column -->
+        <div class="lg:col-span-5">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#70706B] mb-4">Education</h3>
+          <div class="space-y-4">
+            <div class="p-5 rounded-xl bg-[#F3F2EE] border border-black/10">
+              <div class="text-xs font-semibold text-[#70706B]">Aug 2023 - May 2027 (Expected)</div>
+              <div class="mt-1 text-base font-semibold tracking-tight text-[#111110]">B.Tech, Artificial Intelligence
+                &amp; Data Science</div>
+              <div class="mt-1 text-sm text-[#4B4B47]">Vishwakarma University, Pune</div>
+            </div>
+
+            <div class="p-5 rounded-xl bg-[#F3F2EE] border border-black/10">
+              <div class="text-xs font-semibold text-[#70706B]">2021 - 2023</div>
+              <div class="mt-1 text-base font-semibold tracking-tight text-[#111110]">Higher Secondary (12th)</div>
+              <div class="mt-1 text-sm text-[#4B4B47]">Vishwakarma College of Arts, Commerce and Science, Pune</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified Certifications Column -->
+        <div class="lg:col-span-7">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-[#70706B] mb-4">Certifications &amp; Job
+            Simulations</h3>
+          <div class="space-y-3">
+            <!-- Google Data Analytics -->
+            <div class="editorial-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-base font-semibold tracking-tight text-[#111110]">Google Data Analytics Professional
+                  Certificate</div>
+                <p class="mt-0.5 text-xs sm:text-sm text-[#4B4B47]">6 completed courses: Foundations, Ask, Prepare,
+                  Process, Analyze, and Share</p>
+              </div>
+              <a href="https://drive.google.com/drive/folders/1nXKskEy34OkIZoanwGafXI6pvHyYVQ46" target="_blank"
+                rel="noopener noreferrer"
+                class="cert-link px-3.5 py-2 rounded-lg text-xs font-medium btn-primary inline-flex items-center gap-1 shrink-0 self-start sm:self-center">
+                <span>View Certificates</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <!-- Deloitte Australia Data Analytics -->
+            <div class="editorial-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-base font-semibold tracking-tight text-[#111110]">Deloitte Australia Data Analytics Job
+                  Simulation</div>
+                <p class="mt-0.5 text-xs sm:text-sm text-[#4B4B47]">Forage &middot; Oct 2026 &middot; Applied Tableau
+                  and Excel business data analysis</p>
+              </div>
+              <a href="https://drive.google.com/file/d/1-sTd1v96jacQRc9IVRhZv0kQjFcg_qPs/view?usp=drivesdk"
+                target="_blank" rel="noopener noreferrer"
+                class="cert-link px-3.5 py-2 rounded-lg text-xs font-medium btn-primary inline-flex items-center gap-1 shrink-0 self-start sm:self-center">
+                <span>View Certificate</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <!-- Tata Group Data Analytics -->
+            <div class="editorial-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-base font-semibold tracking-tight text-[#111110]">Tata Group Data Analytics Job
+                  Simulation</div>
+                <p class="mt-0.5 text-xs sm:text-sm text-[#4B4B47]">Forage &middot; Oct 2026 &middot; GenAI-assisted
+                  EDA, predictive risk modeling, and AI strategy</p>
+              </div>
+              <a href="https://drive.google.com/file/d/1tWIRQjWEojSJOZjPdjhtxTrFEZC09XXd/view?usp=drivesdk"
+                target="_blank" rel="noopener noreferrer"
+                class="cert-link px-3.5 py-2 rounded-lg text-xs font-medium btn-primary inline-flex items-center gap-1 shrink-0 self-start sm:self-center">
+                <span>View Certificate</span>
+                <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+
+            <!-- IBM Full Stack -->
+            <div class="editorial-card rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <div class="text-base font-semibold tracking-tight text-[#111110]">IBM Full Stack Software Developer
+                </div>
+                <p class="mt-0.5 text-xs sm:text-sm text-[#4B4B47]">Professional Certificate &middot; 15 completed
+                  courses (Python, React, Node, SQL, Cloud)</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="https://drive.google.com/file/d/1_citSwd8J7YjQBIEFJhBaSOazREGqrDR/view?usp=drivesdk"
+                  target="_blank" rel="noopener noreferrer"
+                  class="cert-link px-3.5 py-2 rounded-lg text-xs font-medium btn-primary inline-flex items-center gap-1">
+                  <span>Certificate</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+                <a href="https://drive.google.com/drive/folders/1FVQXylZSnugvho7z2uwKOUSyMEY6JtaL" target="_blank"
+                  rel="noopener noreferrer"
+                  class="cert-link px-3 py-2 rounded-lg text-xs font-medium btn-secondary inline-flex items-center gap-1">
+                  <span>15 Courses</span>
+                  <span aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 / CONTACT -->
+    <section id="contact" class="py-12 sm:py-16 editorial-rule">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5">
+          <p class="section-kicker">05 / Contact</p>
+          <h2 class="mt-2 section-h3 text-[#111110]">Let&#8217;s talk roles and data.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-[#4B4B47]">
+            Hiring for Data Analyst, Business Analyst, or Founder&#8217;s Office roles? Reach out directly by email,
+            phone, or LinkedIn.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2.5">
+            <a href="mailto:soham.patil.pu@gmail.com?subject=Hiring%20Inquiry%20-%20Soham%20Patil"
+              class="px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-primary">
+              Email Soham
+            </a>
+            <button id="copyEmailBtn" type="button"
+              class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-secondary">
+              Copy Email
+            </button>
+            <a href="SohamPatil.pdf" download
+              class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-secondary inline-flex items-center gap-1">
+              <span>Resume</span>
+              <span aria-hidden="true">&#8595;</span>
+            </a>
+            <a href="https://www.linkedin.com/in/soham-patil-dv/" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-secondary inline-flex items-center gap-1">
+              <span>LinkedIn</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <a href="https://github.com/Soham213" target="_blank" rel="noopener noreferrer"
+              class="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-secondary inline-flex items-center gap-1">
+              <span>GitHub</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+          </div>
+
+          <div class="mt-7 pt-6 border-t border-black/12 space-y-2 text-sm text-[#4B4B47]">
+            <div>
+              <a href="mailto:soham.patil.pu@gmail.com"
+                class="font-medium text-[#111110] hover:underline">soham.patil.pu@gmail.com</a>
+            </div>
+            <div>
+              <a href="tel:+918459535731" class="font-medium text-[#111110] hover:underline">+91 8459535731</a>
+            </div>
+            <div>Pune, Maharashtra, India</div>
+          </div>
+        </div>
+
+        <!-- Direct Message Form -->
+        <div class="lg:col-span-7">
+          <div class="p-6 sm:p-7 rounded-2xl bg-[#F3F2EE] border border-black/10">
+            <form id="contactForm" class="space-y-4" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="contactName"
+                    class="block text-[11px] font-semibold uppercase tracking-wider text-[#5A5A55] mb-1.5">
+                    Your name
+                  </label>
+                  <input id="contactName" name="name" type="text" required placeholder="How should I address you?"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE9E5] border border-black/15 text-sm text-[#111110] placeholder-[#70706B] focus:outline-none focus:border-[#111110] focus:bg-white transition-colors" />
+                </div>
+                <div>
+                  <label for="contactEmail"
+                    class="block text-[11px] font-semibold uppercase tracking-wider text-[#5A5A55] mb-1.5">
+                    Email address
+                  </label>
+                  <input id="contactEmail" name="email" type="email" required placeholder="you@company.com"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE9E5] border border-black/15 text-sm text-[#111110] placeholder-[#70706B] focus:outline-none focus:border-[#111110] focus:bg-white transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contactMessage"
+                  class="block text-[11px] font-semibold uppercase tracking-wider text-[#5A5A55] mb-1.5">
+                  Your message
+                </label>
+                <textarea id="contactMessage" name="message" rows="4" required
+                  placeholder="Share role details or a project you want to discuss"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#EAE9E5] border border-black/15 text-sm text-[#111110] placeholder-[#70706B] focus:outline-none focus:border-[#111110] focus:bg-white transition-colors resize-y"></textarea>
+              </div>
+
+              <div id="formError"
+                class="hidden text-xs font-medium text-red-700 bg-red-100/80 border border-red-300 rounded-lg px-3.5 py-2">
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <button type="submit" class="px-6 py-2.5 rounded-lg text-sm font-medium btn-primary">
+                  Send Message
+                </button>
+                <span class="text-xs text-[#70706B]">Replies directly to soham.patil.pu@gmail.com</span>
+              </div>
+            </form>
+
+            <div id="formSuccess" class="hidden space-y-4">
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111110] text-[#FAF9F6] text-xs font-medium">
+                Message ready
+              </div>
+              <h3 class="text-xl font-semibold tracking-tight text-[#111110]">
+                Thanks, <span id="submittedName"></span>.
+              </h3>
+              <p class="text-sm text-[#4B4B47] leading-relaxed">
+                Your note is pre-filled and ready. Click below to open it in your email app.
+              </p>
+              <div class="flex flex-wrap items-center gap-3 pt-1">
+                <a id="mailtoLaunchBtn" href="mailto:soham.patil.pu@gmail.com"
+                  class="px-5 py-2.5 rounded-lg text-sm font-medium btn-primary">
+                  Open in Email App &#8599;
+                </a>
+                <button id="resetFormBtn" type="button"
+                  class="px-5 py-2.5 rounded-lg text-sm font-medium btn-secondary">
+                  Send Another
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer
+      class="py-7 editorial-rule flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5A5A55]">
+      <div>&copy; 2026 Soham Patil. Built with curiosity and data.</div>
+      <div class="flex items-center gap-5">
+        <a href="SohamPatil.pdf" download class="hover:text-[#111110] transition-colors">Resume</a>
+        <a href="https://github.com/Soham213" target="_blank" rel="noopener noreferrer"
+          class="hover:text-[#111110] transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/soham-patil-dv/" target="_blank" rel="noopener noreferrer"
+          class="hover:text-[#111110] transition-colors">LinkedIn</a>
+        <a href="https://drive.google.com/drive/folders/10VI4Py2WEF0WODLwxCKKWjAm8qyr8cJ-?usp=sharing" target="_blank"
+          rel="noopener noreferrer" class="hover:text-[#111110] transition-colors">Certifications</a>
+        <button id="backToTopBtn" type="button" class="font-medium text-[#111110] hover:underline">
+          Back to top &#8593;
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 sm:p-6"
+    role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div
+      class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl bg-[#FAF9F6] border border-black/15 shadow-2xl p-6 sm:p-8">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-black/12">
+        <div>
+          <span id="modalCategory"
+            class="inline-block px-2.5 py-0.5 rounded bg-black/6 text-[#111110] text-xs font-semibold"></span>
+          <h3 id="modalTitle" class="mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-[#111110]"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close project details"
+          class="w-9 h-9 rounded-lg border border-black/15 flex items-center justify-center text-[#111110] hover:bg-black hover:text-white transition-colors shrink-0">
+          &#10005;
+        </button>
+      </div>
+
+      <div class="mt-5 space-y-5">
+        <p id="modalSummary" class="text-sm sm:text-base leading-relaxed text-[#2C2C2A]"></p>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#70706B] mb-2.5">Key Highlights</h4>
+          <ul id="modalHighlights" class="space-y-2 text-sm text-[#4B4B47] list-disc pl-5"></ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-[#70706B] mb-2.5">Tech Stack</h4>
+          <div id="modalTags" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="mt-7 pt-5 border-t border-black/12 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a id="modalGithubLink" href="https://github.com/Soham213/Inventory-Optimization-Dashboard" target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-lg text-sm font-medium btn-primary inline-flex items-center gap-1.5">
+            <span id="modalGithubLabel">Open Repository on GitHub</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <button id="modalAskBtn" type="button" class="px-5 py-2.5 rounded-lg text-sm font-medium btn-secondary">
+            Discuss this Project
+          </button>
+        </div>
+        <button id="modalDoneBtn" type="button"
+          class="text-xs font-medium text-[#5A5A55] hover:text-[#111110] underline">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast"
+    class="pointer-events-none fixed bottom-5 right-5 z-50 opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-4 py-2.5 rounded-lg bg-[#111110] text-[#FAF9F6] text-xs sm:text-sm font-medium shadow-lg">
+      <span id="toastText">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TOOLKIT = [
+        {
+          title: 'Analytics & BI',
+          skills: ['SQL', 'SQL Server', 'BigQuery', 'Power BI', 'DAX', 'Tableau', 'Excel', 'Python', 'Pandas', 'NumPy', 'Star Schema']
+        },
+        {
+          title: 'Machine Learning & Stats',
+          skills: ['XGBoost', 'ARIMA', 'LSTM', 'Welch t-test', 'ANOVA']
+        },
+        {
+          title: 'App & Pipeline Delivery',
+          skills: ['Flask', 'React', 'SQLAlchemy', 'Power Query', 'Google Analytics']
+        }
+      ];
+
+      const PROJECTS = [
+        {
+          id: 'inventory-optimization',
+          category: 'Analytics/BI',
+          title: 'Inventory Optimization Dashboard',
+          image: 'project1.webp',
+          imageAlt: 'Inventory Optimization Power BI dashboard screenshot',
+          metricBadge: '20.3% SKUs Flagged · 158 Products',
+          shortDescription: 'Flagged 20.3% of SKUs at stockout risk across 158 products by modeling demand-driven reorder points and 9 custom DAX measures in a 3-page Power BI report.',
+          fullSummary: 'Built an Excel-to-SQL Server-to-Power BI pipeline across 158 products with 9 custom DAX measures in a 3-page executive report, replacing static safety stock rules with demand-driven reorder logic.',
+          highlights: [
+            'Modeled demand-driven reorder points (90-day velocity x lead time + 7-day buffer), flagging 20.3% of SKUs at stockout risk and exposing static safety stock rules.',
+            'Designed 9 custom DAX measures across a 3-page Power BI report covering executive overview, SKU-level monitoring, and reorder planning.',
+            'Implemented data-quality validation checks that surfaced negative inventory balances for upstream correction.'
+          ],
+          stack: ['Excel', 'SQL Server', 'Power BI', 'DAX'],
+          githubUrl: 'https://github.com/Soham213/Inventory-Optimization-Dashboard',
+          githubLabel: 'GitHub Repo'
+        },
+        {
+          id: 'customer-shopping-behaviour',
+          category: 'Analytics/BI',
+          title: 'Customer Shopping Behaviour Analysis',
+          image: 'project2.webp',
+          imageAlt: 'Customer Shopping Behaviour Analysis Power BI dashboard screenshot',
+          metricBadge: '$233,081 Validated Revenue · 3,900 Customers',
+          shortDescription: 'Prevented revenue inflation from $233,081 to ~$647K by auditing 5,050 raw rows down to 3,900 customers ($59.76 AOV, 27.0% subscribers) across Python, 13 SQL queries, and Power BI.',
+          fullSummary: 'Cleaned 5,050 raw retail records in Python (Pandas, SQLAlchemy), removing 50 exact duplicates and 1,100 anomalous rows to establish a validated 3,900-customer analytics pipeline in SQL Server and Power BI.',
+          highlights: [
+            'Prevented revenue inflation from $233,081 to ~$647K by removing 50 duplicates and 1,100 mixed-schema records.',
+            'Wrote 13 SQL Server queries (CTEs, window functions) and built a Power BI dashboard (4 KPI cards, 5 charts, 4 slicers) tracking $59.76 AOV, 27.0% subscription rate, and Clothing at 44.7% of revenue.',
+            'Ran Welch t-tests and ANOVA showing discounts and subscriptions did not lift order value while Fall led revenue (p = 0.011), shaping campaign recommendations.'
+          ],
+          stack: ['Python', 'Pandas', 'SQLAlchemy', 'SQL Server', 'Power BI', 'Welch t-test', 'ANOVA'],
+          githubUrl: 'https://github.com/Soham213/Customer-Shopping-Behaviour-Analysis',
+          githubLabel: 'GitHub Repo'
+        },
+        {
+          id: 'emea-q2c-compass',
+          category: 'Analytics/BI',
+          title: 'EMEA Quote-to-Cash (Q2C) Health Dashboard',
+          image: 'project3.webp',
+          imageAlt: 'EMEA Quote-to-Cash Health Dashboard screenshot',
+          metricBadge: '11-Table Star Schema · Live BigQuery',
+          shortDescription: 'Architected an 11-table Google BigQuery star schema (7 dimensions, 4 facts) powering a live React dashboard tracking EMEA order velocity, compliance audits, sync logs, and UAT escalations.',
+          fullSummary: 'Designed an 11-table enterprise star schema in Google BigQuery (7 dimensions, 4 facts) connected to an interactive React analytics dashboard tracking regional quote-to-cash bottlenecks and compliance health.',
+          highlights: [
+            'Modeled order velocity, compliance audits, integration sync logs, and UAT escalations across 7 dimension and 4 fact tables in Google BigQuery.',
+            'Connected live BigQuery SQL views to an interactive React dashboard slicing Q2C health across countries, customers, and channels.',
+            'Structured modular SQL views and GitHub-synced code for rapid regional reporting updates.'
+          ],
+          stack: ['BigQuery', 'SQL', 'Star Schema', 'React'],
+          githubUrl: 'https://github.com/Soham213/emea-quote-to-cash-compass',
+          githubLabel: 'GitHub Repo'
+        },
+        {
+          id: 'multi-store-retail-forecasting',
+          category: 'AI/ML',
+          title: 'Multi-Store Retail Sales Forecasting',
+          image: 'project4.webp',
+          imageAlt: 'Multi-Store Retail Sales Forecasting web app screenshot',
+          metricBadge: '$0.92M Weekly RMSE · 100K+ Records',
+          shortDescription: 'Achieved $0.92M weekly sales RMSE across 100K+ records from 10+ stores by benchmarking ARIMA, XGBoost, and LSTM for 90-day demand forecasting, deployed as a Flask API.',
+          fullSummary: 'Engineered lag, rolling-window, and calendar features across 100K+ records from 10+ retail stores for 90-day demand forecasting, benchmarking classical time-series against gradient boosting and LSTM.',
+          highlights: [
+            'Benchmarked ARIMA, XGBoost, and LSTM on weekly multi-store sales, achieving a best-model RMSE of $0.92M.',
+            'Engineered lag, rolling-window, and calendar features across 100K+ records from 10+ stores to capture weekly and seasonal demand swings.',
+            'Deployed the winning forecasting pipeline and visual outputs behind a Flask web API.'
+          ],
+          stack: ['Python', 'ARIMA', 'XGBoost', 'LSTM', 'Flask'],
+          githubUrl: 'https://github.com/Soham213/Multi-Store-Retail-Sales-Forecasting',
+          githubLabel: 'GitHub Repo'
+        }
+        /*
+        // Project 5 hidden until repository is public. Uncomment this object (and its SPOTLIGHT_META entry below) to restore.
+        ,{
+          id: 'energy-solar-forecasting',
+          category: 'AI/ML',
+          title: 'Energy Optimization & Solar Forecasting',
+          image: 'project5.webp',
+          imageAlt: 'Energy Optimization and Solar Forecasting screenshot',
+          metricBadge: 'Solar PV · FastAPI',
+          shortDescription: 'Ramp-aware solar PV power forecasting and API-driven optimization for energy use and generation.',
+          fullSummary: 'Built a ramp-aware solar PV power forecasting and energy optimization pipeline exposed via FastAPI for automated scheduling and grid-load planning.',
+          highlights: [
+            'Developed predictive machine learning models for solar generation and energy consumption patterns.',
+            'Built FastAPI endpoints to serve real-time forecasts and optimization recommendations.',
+            'Designed modular Python training and evaluation tracks for reproducible experimentation.'
+          ],
+          stack: ['Python', 'FastAPI', 'Machine Learning'],
+          githubUrl: null,
+          githubLabel: 'Repo Coming Soon'
+        }
+        */
+      ];
+
+      const SPOTLIGHT_META = {
+        'inventory-optimization': {
+          pipeline: 'Excel -> SQL Server -> Power BI',
+          headline: '20.3% SKUs at Stockout Risk',
+          subtext: 'Analyzed 158 products using 90-day velocity reorder logic and 9 custom DAX measures across a 3-page executive report.',
+          metrics: [
+            { label: 'SKUs Flagged', value: '20.3% Stockout Risk' },
+            { label: 'Product Scope', value: '158 Products' },
+            { label: 'DAX Layer', value: '9 Custom Measures' },
+            { label: 'Data Audit', value: 'Negative Stock Caught' }
+          ]
+        },
+        'customer-shopping-behaviour': {
+          pipeline: 'Python -> SQL Server -> Power BI',
+          headline: '$233,081 Validated Revenue',
+          subtext: 'Cleaned 5,050 raw rows by removing 50 duplicates and 1,100 anomalous records, preventing revenue inflation to ~$647K.',
+          metrics: [
+            { label: 'Validated Base', value: '3,900 Customers' },
+            { label: 'Average Order Value', value: '$59.76 AOV' },
+            { label: 'SQL Queries', value: '13 Business Queries' },
+            { label: 'Seasonal Test', value: 'Fall Leads (p = 0.011)' }
+          ]
+        },
+        'emea-q2c-compass': {
+          pipeline: 'Google BigQuery -> React',
+          headline: '11-Table BigQuery Star Schema',
+          subtext: 'Tracks EMEA quote-to-cash velocity, compliance audits, integration sync logs, and UAT escalations.',
+          metrics: [
+            { label: 'Dimension Tables', value: '7 Dimensions' },
+            { label: 'Fact Tables', value: '4 Core Facts' },
+            { label: 'Warehouse', value: 'Google BigQuery' },
+            { label: 'Front End', value: 'Live React Dashboard' }
+          ]
+        },
+        'multi-store-retail-forecasting': {
+          pipeline: 'ARIMA · XGBoost · LSTM -> Flask API',
+          headline: '$0.92M Weekly Sales RMSE',
+          subtext: '90-day retail demand forecasting across 100K+ records from 10+ stores, deployed as a Flask inference API.',
+          metrics: [
+            { label: 'Best Model RMSE', value: '$0.92M Weekly' },
+            { label: 'Dataset Scale', value: '100K+ Rows · 10+ Stores' },
+            { label: 'Models Compared', value: 'ARIMA, XGBoost, LSTM' },
+            { label: 'Deployment', value: 'Flask API' }
+          ]
+        }
+        /*
+        // Uncomment alongside Project 5 above when the repository is public.
+        ,'energy-solar-forecasting': {
+          pipeline: 'Python ML Pipeline -> FastAPI',
+          headline: 'Ramp-Aware Solar Forecasting',
+          subtext: 'Predictive modeling and API-driven optimization for solar PV power generation and energy consumption planning.',
+          metrics: [
+            { label: 'Serving Layer', value: 'FastAPI Endpoints' },
+            { label: 'Focus', value: 'Solar PV & Energy Use' },
+            { label: 'Architecture', value: 'Modular Python Tracks' },
+            { label: 'Status', value: 'Repo Coming Soon' }
+          ]
+        }
+        */
+      };
+
+      const state = {
+        discipline: 'All',
+        skill: null,
+        activeModalProjectId: null,
+        spotlightIndex: 0
+      };
+
+      const toolkitGrid = document.getElementById('toolkitGrid');
+      const projectsGrid = document.getElementById('projectsGrid');
+      const disciplineTabs = document.getElementById('disciplineTabs');
+      const activeSkillBanner = document.getElementById('activeSkillBanner');
+      const activeSkillName = document.getElementById('activeSkillName');
+      const clearSkillFilterBtn = document.getElementById('clearSkillFilterBtn');
+
+      const projectModal = document.getElementById('projectModal');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalSummary = document.getElementById('modalSummary');
+      const modalHighlights = document.getElementById('modalHighlights');
+      const modalTags = document.getElementById('modalTags');
+      const modalGithubLink = document.getElementById('modalGithubLink');
+      const modalGithubLabel = document.getElementById('modalGithubLabel');
+      const modalAskBtn = document.getElementById('modalAskBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+      const modalDoneBtn = document.getElementById('modalDoneBtn');
+
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const menuIconOpen = document.getElementById('menuIconOpen');
+      const menuIconClose = document.getElementById('menuIconClose');
+
+      const contactForm = document.getElementById('contactForm');
+      const contactName = document.getElementById('contactName');
+      const contactEmail = document.getElementById('contactEmail');
+      const contactMessage = document.getElementById('contactMessage');
+      const formError = document.getElementById('formError');
+      const formSuccess = document.getElementById('formSuccess');
+      const submittedName = document.getElementById('submittedName');
+      const mailtoLaunchBtn = document.getElementById('mailtoLaunchBtn');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2400);
+      }
+
+      function copyToClipboard(text, label) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast(label || 'Copied to clipboard');
+          }).catch(function () {
+            fallbackCopy(text, label);
+          });
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = text;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast(label || 'Copied to clipboard');
+        } catch (err) {
+          showToast('Email: ' + text);
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      function scrollToSection(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      function renderToolkit() {
+        toolkitGrid.innerHTML = '';
+        TOOLKIT.forEach(function (group) {
+          const card = document.createElement('div');
+          card.className = 'editorial-card rounded-xl p-6 flex flex-col justify-between';
+
+          const heading = document.createElement('h3');
+          heading.className = 'text-base font-semibold tracking-tight text-[#111110] pb-3.5 border-b border-black/10';
+          heading.textContent = group.title;
+
+          const pillsWrap = document.createElement('div');
+          pillsWrap.className = 'mt-4 flex flex-wrap gap-2';
+
+          group.skills.forEach(function (skill) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'skill-pill px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer' + (state.skill === skill ? ' active-skill' : '');
+            btn.textContent = skill;
+            btn.addEventListener('click', function () {
+              if (state.skill === skill) {
+                state.skill = null;
+              } else {
+                state.skill = skill;
+                state.discipline = 'All';
+              }
+              renderToolkit();
+              syncDisciplineControls();
+              renderProjects();
+              scrollToSection('projects');
+            });
+            pillsWrap.appendChild(btn);
+          });
+
+          card.appendChild(heading);
+          card.appendChild(pillsWrap);
+          toolkitGrid.appendChild(card);
+        });
+      }
+
+      function syncDisciplineControls() {
+        const buttons = disciplineTabs.querySelectorAll('button[data-discipline]');
+        buttons.forEach(function (btn) {
+          if (btn.getAttribute('data-discipline') === state.discipline) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        });
+
+        if (state.skill) {
+          activeSkillName.textContent = state.skill;
+          activeSkillBanner.classList.remove('hidden');
+          activeSkillBanner.classList.add('inline-flex');
+        } else {
+          activeSkillBanner.classList.add('hidden');
+          activeSkillBanner.classList.remove('inline-flex');
+        }
+      }
+
+      function getFilteredProjects() {
+        return PROJECTS.filter(function (project) {
+          const matchesDiscipline = state.discipline === 'All' || project.category === state.discipline;
+          const matchesSkill = !state.skill || project.stack.some(function (t) {
+            return t.toLowerCase().indexOf(state.skill.toLowerCase()) !== -1 || state.skill.toLowerCase().indexOf(t.toLowerCase()) !== -1;
+          });
+          return matchesDiscipline && matchesSkill;
+        });
+      }
+
+      function renderProjects() {
+        const filtered = getFilteredProjects();
+        projectsGrid.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'md:col-span-2 p-8 sm:p-10 rounded-xl bg-[#F3F2EE] border border-dashed border-black/20 text-center';
+          empty.innerHTML =
+            '<p class="text-base font-medium text-[#111110]">No projects match this skill filter.</p>' +
+            '<p class="mt-1.5 text-sm text-[#5A5A55]">Reset the filter to explore all analytics and machine learning projects.</p>' +
+            '<button id="emptyResetBtn" type="button" class="mt-5 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium btn-primary">Show All Projects</button>';
+          projectsGrid.appendChild(empty);
+
+          const emptyResetBtn = document.getElementById('emptyResetBtn');
+          if (emptyResetBtn) {
+            emptyResetBtn.addEventListener('click', function () {
+              state.discipline = 'All';
+              state.skill = null;
+              renderToolkit();
+              syncDisciplineControls();
+              renderProjects();
+            });
+          }
+          return;
+        }
+
+        filtered.forEach(function (project) {
+          const card = document.createElement('article');
+          card.className = 'editorial-card rounded-xl overflow-hidden flex flex-col justify-between';
+
+          // Clean 16:9 Dashboard Screenshot Container with Placeholder Fallback
+          const mediaWrap = document.createElement('div');
+          mediaWrap.className = 'card-preview-shell relative aspect-[16/9] w-full overflow-hidden border-b border-black/10 cursor-pointer group';
+          mediaWrap.addEventListener('click', function () {
+            openProjectModal(project.id);
+          });
+
+          const img = document.createElement('img');
+          img.src = project.image;
+          img.alt = project.imageAlt;
+          img.loading = 'lazy';
+          img.className = 'w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]';
+
+          const fallback = document.createElement('div');
+          fallback.className = 'hidden absolute inset-0 p-5 flex-col justify-between text-[#FAF9F6]';
+          fallback.innerHTML =
+            '<div class="flex items-center justify-between text-[10px] uppercase tracking-widest text-white/55 font-semibold">' +
+            '<span>' + project.category + '</span>' +
+            '<span>' + project.image + '</span>' +
+            '</div>' +
+            '<div>' +
+            '<div class="text-base sm:text-lg font-semibold tracking-tight text-white">' + project.metricBadge + '</div>' +
+            '<div class="mt-1 text-xs text-white/60">Upload ' + project.image + ' (16:9 screenshot) to display preview</div>' +
+            '</div>';
+
+          img.addEventListener('error', function () {
+            img.classList.add('hidden');
+            fallback.classList.remove('hidden');
+            fallback.classList.add('flex');
+          });
+
+          mediaWrap.appendChild(img);
+          mediaWrap.appendChild(fallback);
+
+          const body = document.createElement('div');
+          body.className = 'p-6 flex-1 flex flex-col justify-between gap-5';
+
+          const top = document.createElement('div');
+
+          const metaRow = document.createElement('div');
+          metaRow.className = 'flex items-center justify-between gap-2';
+          metaRow.innerHTML =
+            '<span class="text-xs font-semibold tracking-wide text-[#5A5A55]">' + project.category + '</span>' +
+            '<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-black/6 text-[#111110]">' + project.metricBadge + '</span>';
+
+          const title = document.createElement('h3');
+          title.className = 'mt-3 text-lg sm:text-xl font-semibold tracking-tight text-[#111110]';
+          title.textContent = project.title;
+
+          const desc = document.createElement('p');
+          desc.className = 'mt-2 text-sm leading-relaxed text-[#4B4B47]';
+          desc.textContent = project.shortDescription;
+
+          top.appendChild(metaRow);
+          top.appendChild(title);
+          top.appendChild(desc);
+
+          const bottom = document.createElement('div');
+
+          const stackLine = document.createElement('div');
+          stackLine.className = 'text-xs font-medium text-[#70706B] pb-4 border-b border-black/10';
+          stackLine.textContent = project.stack.join(' · ');
+
+          const actions = document.createElement('div');
+          actions.className = 'mt-4 flex flex-wrap items-center gap-2.5';
+
+          if (project.githubUrl) {
+            const ghLink = document.createElement('a');
+            ghLink.href = project.githubUrl;
+            ghLink.target = '_blank';
+            ghLink.rel = 'noopener noreferrer';
+            ghLink.className = 'px-4 py-2 rounded-lg text-xs font-medium btn-primary inline-flex items-center gap-1';
+            ghLink.innerHTML = '<span>' + project.githubLabel + '</span><span aria-hidden="true">&#8599;</span>';
+            actions.appendChild(ghLink);
+          }
+
+          const detailsBtn = document.createElement('button');
+          detailsBtn.type = 'button';
+          detailsBtn.className = 'px-4 py-2 rounded-lg text-xs font-medium btn-secondary';
+          detailsBtn.textContent = 'View Details';
+          detailsBtn.addEventListener('click', function () {
+            openProjectModal(project.id);
+          });
+          actions.appendChild(detailsBtn);
+
+          bottom.appendChild(stackLine);
+          bottom.appendChild(actions);
+
+          body.appendChild(top);
+          body.appendChild(bottom);
+
+          card.appendChild(mediaWrap);
+          card.appendChild(body);
+          projectsGrid.appendChild(card);
+        });
+      }
+
+      function openProjectModal(projectId) {
+        const project = PROJECTS.find(function (p) { return p.id === projectId; });
+        if (!project) return;
+        state.activeModalProjectId = project.id;
+
+        modalCategory.textContent = project.category;
+        modalTitle.textContent = project.title;
+        modalSummary.textContent = project.fullSummary;
+
+        modalHighlights.innerHTML = '';
+        project.highlights.forEach(function (item) {
+          const li = document.createElement('li');
+          li.textContent = item;
+          modalHighlights.appendChild(li);
+        });
+
+        modalTags.innerHTML = '';
+        project.stack.forEach(function (tech) {
+          const span = document.createElement('span');
+          span.className = 'px-2.5 py-1 rounded bg-black/6 text-[#111110] text-xs font-medium';
+          span.textContent = tech;
+          modalTags.appendChild(span);
+        });
+
+        if (project.githubUrl) {
+          modalGithubLink.href = project.githubUrl;
+          modalGithubLabel.textContent = 'Open Repository on GitHub';
+          modalGithubLink.classList.remove('hidden');
+          modalGithubLink.classList.add('inline-flex');
+        } else {
+          modalGithubLink.classList.add('hidden');
+          modalGithubLink.classList.remove('inline-flex');
+        }
+
+        projectModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProjectModal() {
+        projectModal.classList.add('hidden');
+        document.body.style.overflow = '';
+        state.activeModalProjectId = null;
+      }
+
+      closeModalBtn.addEventListener('click', closeProjectModal);
+      modalDoneBtn.addEventListener('click', closeProjectModal);
+      projectModal.addEventListener('click', function (e) {
+        if (e.target === projectModal) closeProjectModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
+          closeProjectModal();
+        }
+      });
+
+      modalAskBtn.addEventListener('click', function () {
+        const project = PROJECTS.find(function (p) { return p.id === state.activeModalProjectId; });
+        closeProjectModal();
+        scrollToSection('contact');
+        if (project) {
+          formSuccess.classList.add('hidden');
+          contactForm.classList.remove('hidden');
+          contactMessage.value = 'Hi Soham, I would like to discuss your ' + project.title + ' project.';
+          contactName.focus();
+        }
+      });
+
+      disciplineTabs.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-discipline]');
+        if (!btn) return;
+        state.discipline = btn.getAttribute('data-discipline');
+        syncDisciplineControls();
+        renderProjects();
+      });
+
+      clearSkillFilterBtn.addEventListener('click', function () {
+        state.skill = null;
+        renderToolkit();
+        syncDisciplineControls();
+        renderProjects();
+      });
+
+      document.getElementById('heroExploreBtn').addEventListener('click', function () {
+        scrollToSection('projects');
+      });
+      document.getElementById('heroContactBtn').addEventListener('click', function () {
+        scrollToSection('contact');
+      });
+
+      const spotlightCarousel = document.getElementById('spotlightCarousel');
+      const spotlightBadge = document.getElementById('spotlightBadge');
+      const spotlightCounter = document.getElementById('spotlightCounter');
+      const spotlightTitle = document.getElementById('spotlightTitle');
+      const spotlightDesc = document.getElementById('spotlightDesc');
+      const spotlightTags = document.getElementById('spotlightTags');
+      const spotlightGithubLink = document.getElementById('spotlightGithubLink');
+      const spotlightDots = document.getElementById('spotlightDots');
+      const spotlightPhoto = document.getElementById('spotlightPhoto');
+      const spotlightMetricPanel = document.getElementById('spotlightMetricPanel');
+      const panelCategoryLabel = document.getElementById('panelCategoryLabel');
+      const panelPipelineLabel = document.getElementById('panelPipelineLabel');
+      const panelHeadlineMetric = document.getElementById('panelHeadlineMetric');
+      const panelSubtext = document.getElementById('panelSubtext');
+      const panelKeyPoints = document.getElementById('panelKeyPoints');
+
+      function showSpotlightMetricFallback(project, meta) {
+        spotlightPhoto.classList.add('hidden');
+        spotlightMetricPanel.classList.remove('hidden');
+        spotlightMetricPanel.classList.add('flex');
+        panelCategoryLabel.textContent = project.category;
+        panelPipelineLabel.textContent = meta.pipeline || '';
+        panelHeadlineMetric.textContent = meta.headline || project.title;
+        panelSubtext.textContent = meta.subtext || project.fullSummary;
+        panelKeyPoints.innerHTML = '';
+        (meta.metrics || []).forEach(function (m) {
+          const box = document.createElement('div');
+          box.className = 'p-3 rounded-lg bg-white/6 border border-white/12';
+          box.innerHTML =
+            '<div class="text-[10px] uppercase tracking-wider text-white/50 font-semibold">' + m.label + '</div>' +
+            '<div class="mt-1 text-sm font-semibold text-white">' + m.value + '</div>';
+          panelKeyPoints.appendChild(box);
+        });
+      }
+
+      function renderSpotlight() {
+        const project = PROJECTS[state.spotlightIndex];
+        const meta = SPOTLIGHT_META[project.id] || {};
+
+        spotlightBadge.textContent = state.spotlightIndex === 0 ? 'Featured Case Study' : project.category;
+        spotlightCounter.textContent = '0' + (state.spotlightIndex + 1) + ' / 0' + PROJECTS.length;
+        spotlightTitle.textContent = project.title;
+        spotlightDesc.textContent = project.shortDescription;
+
+        spotlightTags.innerHTML = '';
+        project.stack.forEach(function (tech) {
+          const span = document.createElement('span');
+          span.className = 'px-2.5 py-1 text-xs font-medium bg-black/6 text-[#111110] rounded-md';
+          span.textContent = tech;
+          spotlightTags.appendChild(span);
+        });
+
+        spotlightGithubLink.href = project.githubUrl;
+
+        // Try loading the project's local .webp screenshot; fall back cleanly to the metric panel if not uploaded yet
+        spotlightPhoto.onerror = function () {
+          showSpotlightMetricFallback(project, meta);
+        };
+        spotlightPhoto.onload = function () {
+          spotlightPhoto.classList.remove('hidden');
+          spotlightMetricPanel.classList.add('hidden');
+          spotlightMetricPanel.classList.remove('flex');
+        };
+        spotlightPhoto.src = project.image;
+        spotlightPhoto.alt = project.imageAlt;
+
+        spotlightDots.innerHTML = '';
+        PROJECTS.forEach(function (p, idx) {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', 'Show ' + p.title);
+          dot.className = 'carousel-dot cursor-pointer' + (idx === state.spotlightIndex ? ' is-active' : '');
+          dot.addEventListener('click', function () {
+            state.spotlightIndex = idx;
+            renderSpotlight();
+          });
+          spotlightDots.appendChild(dot);
+        });
+      }
+
+      function stepSpotlight(delta) {
+        state.spotlightIndex = (state.spotlightIndex + delta + PROJECTS.length) % PROJECTS.length;
+        renderSpotlight();
+      }
+
+      document.getElementById('spotlightPrevBtn').addEventListener('click', function () {
+        stepSpotlight(-1);
+      });
+      document.getElementById('spotlightNextBtn').addEventListener('click', function () {
+        stepSpotlight(1);
+      });
+
+      document.getElementById('featuredCaseStudyBtn').addEventListener('click', function () {
+        openProjectModal(PROJECTS[state.spotlightIndex].id);
+      });
+      document.getElementById('inspectCaseStudyOverlayBtn').addEventListener('click', function () {
+        openProjectModal(PROJECTS[state.spotlightIndex].id);
+      });
+      spotlightPhoto.addEventListener('click', function () {
+        openProjectModal(PROJECTS[state.spotlightIndex].id);
+      });
+      spotlightMetricPanel.addEventListener('click', function () {
+        openProjectModal(PROJECTS[state.spotlightIndex].id);
+      });
+
+      // Touch and pointer swipe gesture support on spotlight carousel
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let isSwiping = false;
+
+      spotlightCarousel.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        isSwiping = true;
+      }, { passive: true });
+
+      spotlightCarousel.addEventListener('touchend', function (e) {
+        if (!isSwiping || e.changedTouches.length === 0) return;
+        isSwiping = false;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy)) {
+          stepSpotlight(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      let mouseStartX = null;
+      spotlightCarousel.addEventListener('mousedown', function (e) {
+        if (e.target.closest('a, button')) return;
+        mouseStartX = e.clientX;
+      });
+      spotlightCarousel.addEventListener('mouseup', function (e) {
+        if (mouseStartX === null) return;
+        const dx = e.clientX - mouseStartX;
+        mouseStartX = null;
+        if (Math.abs(dx) > 55) {
+          stepSpotlight(dx < 0 ? 1 : -1);
+        }
+      });
+
+      document.getElementById('copyTopEmailBtn').addEventListener('click', function () {
+        copyToClipboard('soham.patil.pu@gmail.com', 'Email copied: soham.patil.pu@gmail.com');
+      });
+      document.getElementById('copyEmailBtn').addEventListener('click', function () {
+        copyToClipboard('soham.patil.pu@gmail.com', 'Email copied: soham.patil.pu@gmail.com');
+      });
+
+      document.getElementById('backToTopBtn').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function setMobileMenu(open) {
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+        if (open) {
+          mobileMenu.classList.remove('hidden');
+          menuIconOpen.classList.add('hidden');
+          menuIconClose.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        }
+      }
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+        setMobileMenu(!isOpen);
+      });
+
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setMobileMenu(false);
+        });
+      });
+
+      const navLinks = document.querySelectorAll('.nav-link[data-nav-target]');
+      const trackedSections = ['projects', 'toolkit', 'experience', 'credentials', 'contact']
+        .map(function (id) { return document.getElementById(id); })
+        .filter(Boolean);
+
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 150;
+        let currentId = 'projects';
+        trackedSections.forEach(function (sec) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        });
+        navLinks.forEach(function (link) {
+          if (link.getAttribute('data-nav-target') === currentId) {
+            link.classList.add('is-active');
+          } else {
+            link.classList.remove('is-active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nameVal = contactName.value.trim();
+        const emailVal = contactEmail.value.trim();
+        const messageVal = contactMessage.value.trim();
+
+        if (!nameVal || !emailVal || !messageVal) {
+          formError.textContent = 'Please complete your name, email address, and message.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        if (emailVal.indexOf('@') === -1 || emailVal.indexOf('.') === -1) {
+          formError.textContent = 'Please enter a valid email address.';
+          formError.classList.remove('hidden');
+          return;
+        }
+
+        formError.classList.add('hidden');
+        submittedName.textContent = nameVal;
+
+        const subject = encodeURIComponent('Portfolio Inquiry from ' + nameVal);
+        const body = encodeURIComponent(
+          'Name: ' + nameVal + '\nEmail: ' + emailVal + '\n\nMessage:\n' + messageVal
+        );
+        mailtoLaunchBtn.href = 'mailto:soham.patil.pu@gmail.com?subject=' + subject + '&body=' + body;
+
+        contactForm.classList.add('hidden');
+        formSuccess.classList.remove('hidden');
+        showToast('Message formatted and ready to send');
+      });
+
+      resetFormBtn.addEventListener('click', function () {
+        contactForm.reset();
+        formError.classList.add('hidden');
+        formSuccess.classList.add('hidden');
+        contactForm.classList.remove('hidden');
+        contactName.focus();
+      });
+
+      renderSpotlight();
+      renderToolkit();
+      syncDisciplineControls();
+      renderProjects();
+      updateActiveNav();
+    })();
+  </script>
+</body>
+
+</html>
